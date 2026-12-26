@@ -7,6 +7,7 @@ from flask import (
     jsonify
 )
 from datetime import datetime
+from pathlib import Path
 from flask_sqlalchemy import SQLAlchemy
 from flask_cors import CORS, cross_origin
 from data import mock_users_data, providers_data, service_types_data, events_data
@@ -14,7 +15,7 @@ from data import mock_users_data, providers_data, service_types_data, events_dat
 # Create Flask application instance 
 app = Flask(__name__)
 cors = CORS(app)
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///mobilefoodalerts.db'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + str(Path(app.root_path) / 'mobilefoodalerts.db')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 # Initialize the database 
@@ -65,6 +66,10 @@ class Events(db.Model):
     
     def __repr__(self):
         return '<Event{}>'.format(self.id)
+
+# Flask-SQLAlchemy 3 only works with the database inside an app context
+app_context = app.app_context()
+app_context.push()
 
 db.drop_all() # Clear the db
 db.create_all() # Create the db
@@ -130,6 +135,8 @@ print('All Users', Users.query.all())
 print('All Providers', Providers.query.all())
 print('All Service Types', Service_types.query.all())
 print('All Events', Events.query.all())
+
+app_context.pop()
 
 # Test datetime format
 #date = datetime(2021, 3, 27, 15, 30)
