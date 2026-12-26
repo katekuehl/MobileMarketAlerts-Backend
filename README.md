@@ -38,6 +38,21 @@ flask --app main run --debug
 
 The API is normally available at `http://127.0.0.1:5000`.
 
+## Text messages
+
+`sms.py` reads the Twilio account from two environment variables:
+
+```bash
+export TWILIO_ACCOUNT_SID=...
+export TWILIO_AUTH_TOKEN=...
+```
+
+No API route sends texts yet. To run the tests, which never contact Twilio:
+
+```bash
+python -m unittest
+```
+
 ## Database behavior
 
 On startup, `main.py` clears and recreates the SQLite database from `data.py`.
@@ -68,7 +83,8 @@ Additional route documentation should be added as the API is finalized.
 ```text
 main.py       Flask application and database models
 data.py       Sample users, providers, service types, and events
-twilio.py     Twilio-related code
+sms.py        Sends text messages through Twilio
+test_sms.py   Tests for sms.py
 requirements.txt
 mobilefoodalerts.db
 ```
