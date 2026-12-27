@@ -20,9 +20,11 @@ Python 3.11 or newer is required.
 Create and activate a virtual environment:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
+python -m venv venv
+source venv/bin/activate
 ```
+
+Keep the name `venv`: the frontend's `npm run start-api` looks for it.
 
 Install dependencies:
 
