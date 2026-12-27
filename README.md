@@ -15,7 +15,7 @@ The repository includes a SQLite database and sample users, providers, service t
 
 ## Setup
 
-Python 3.8 or newer is recommended.
+Python 3.11 or newer is required.
 
 Create and activate a virtual environment:
 
@@ -33,9 +33,7 @@ pip install -r requirements.txt
 ## Run locally
 
 ```bash
-export FLASK_APP=main.py
-export FLASK_ENV=development
-flask run
+flask --app main run --debug
 ```
 
 The API is normally available at `http://127.0.0.1:5000`.
@@ -78,14 +76,10 @@ mobilefoodalerts.db
 ## Known limitations
 
 - This is a hackathon-era prototype
-- Dependencies include obsolete platform-specific packages
 - Database tables are recreated on every startup
 - Event and provider information may be outdated
 - Sample phone numbers and schedules are for development only
 - API routes and response formats are incomplete
-- The current dependency list includes machine-specific Conda and Windows packages
-
-Dependency cleanup and environment isolation are recommended before production use.
 
 ## License
 
